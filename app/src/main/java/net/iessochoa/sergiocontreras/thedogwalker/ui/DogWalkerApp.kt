@@ -1,5 +1,6 @@
 package net.iessochoa.sergiocontreras.thedogwalker.ui
 
+import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -10,12 +11,10 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import net.iessochoa.sergiocontreras.thedogwalker.data.DogRepository
-import net.iessochoa.sergiocontreras.thedogwalker.model.Dog
-import net.iessochoa.sergiocontreras.thedogwalker.navigation.DogDetailScreen
-import net.iessochoa.sergiocontreras.thedogwalker.navigation.DogListScreen
+import net.iessochoa.sergiocontreras.thedogwalker.navigation.DogDetailScreen as DogDetailKey
+import net.iessochoa.sergiocontreras.thedogwalker.navigation.DogListScreen as DogListKey
 import net.iessochoa.sergiocontreras.thedogwalker.ui.screens.DogDetailScreen
 import net.iessochoa.sergiocontreras.thedogwalker.ui.screens.DogListScreen
-import java.util.Map.entry
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -24,23 +23,30 @@ fun DogWalkerApp() {
         modifier = Modifier.fillMaxSize(),
     ) { innerPadding ->
 
-        val backStack = rememberNavBackStack(DogListScreen)
+        val backStack = rememberNavBackStack(DogListKey)
 
         val perros = DogRepository.getAllDogs()
+        val perro = DogRepository.getAllDogs().first()
 
         NavDisplay(
             backStack = backStack,
             onBack = { backStack.removeLastOrNull() },
             modifier = Modifier.padding(innerPadding),
             entryProvider = entryProvider {
-                entry<DogListScreen> {
+                entry<DogListKey> {
                     DogListScreen(
                         dogs = perros,
-                        onDogClick = { }
+                        onDogClick = {
+                            backStack.add(DogDetailKey)
+                            Log.d("RVF1", backStack.toString())
+                        }
                     )
                 }
-                entry<DogDetailScreen> {
-                    DogDetailScreen()
+                entry<DogDetailKey> {
+                    DogDetailScreen(
+                        dog = perro,
+                        onToggleStatus = {}
+                    )
                 }
             }
         )
