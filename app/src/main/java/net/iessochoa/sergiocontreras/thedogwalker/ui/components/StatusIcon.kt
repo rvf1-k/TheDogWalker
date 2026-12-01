@@ -39,7 +39,7 @@ fun StatusIcon(
 private fun PreviewStatusIcon() {
     TheDogWalkerTheme() {
         StatusIcon(
-            icon = ImageVector.vectorResource(R.drawable.outline_add_call_24),
+            icon = ImageVector.vectorResource(R.drawable.call),
             isDone = false,
             type = "Call",
             clickable = true,
