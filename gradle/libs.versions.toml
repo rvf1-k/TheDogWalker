@@ -8,8 +8,8 @@ espressoCore = "3.7.0"
 lifecycleRuntimeKtx = "2.11.1"
 activityCompose = "1.13.0"
 composeBom = "2026.11.01"
-nav3Core = "1.2.1"
-kotlinxSerializationCore = "1.12.0"
+nav3Core = "1.2.2"
+kotlinxSerializationCore = "1.13.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
