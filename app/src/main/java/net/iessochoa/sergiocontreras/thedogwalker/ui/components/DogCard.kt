@@ -18,8 +18,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import net.iessochoa.sergiocontreras.thedogwalker.data.DogRepository
 import net.iessochoa.sergiocontreras.thedogwalker.model.Dog
+import net.iessochoa.sergiocontreras.thedogwalker.ui.theme.TheDogWalkerTheme
 import net.iessochoa.sergiocontreras.thedogwalker.ui.theme.Typography
 
 @Composable
@@ -54,6 +57,18 @@ fun DogCard(
             // Iconos de estado (Solo lectura)
             StatusIconsRow(dog, clickable = false)
         }
+    }
+}
+
+
+@Preview(showBackground = true)
+@Composable
+fun DogCardPreview() {
+    val perro = DogRepository.getAllDogs().first()
+    TheDogWalkerTheme() {
+        DogCard(
+            dog = perro
+        )
     }
 }
 
