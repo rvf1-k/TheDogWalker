@@ -6,7 +6,9 @@ plugins {
 android {
     namespace = "net.iessochoa.sergiocontreras.thedogwalker"
     compileSdk {
-        version = release(36)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
