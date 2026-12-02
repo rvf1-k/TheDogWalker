@@ -1,5 +1,8 @@
 package net.iessochoa.sergiocontreras.thedogwalker.ui
 
-class DogWalkerUiState {
+import net.iessochoa.sergiocontreras.thedogwalker.model.Dog
 
-}
+data class DogWalkerUiState (
+    val dogs: List<Dog>,
+    val selectedDogId: Int
+)

@@ -21,7 +21,10 @@ fun DogListScreen(
 ) {
     LazyColumn(contentPadding = PaddingValues(16.dp), modifier = modifier) {
         items(dogs) { dog ->
-            DogCard(dog)
+            DogCard(
+                dog = dog,
+                onDogClick = {onDogClick(dog.id)}
+            )
         }
     }
 }
