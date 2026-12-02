@@ -28,12 +28,16 @@ import net.iessochoa.sergiocontreras.thedogwalker.ui.theme.Typography
 @Composable
 fun DogCard(
     dog: Dog,
+    onDogClick:() -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier.fillMaxWidth().padding(8.dp)
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(8.dp)
             .clickable {
-            //TODO: Evento de click
+                onDogClick()
+                //Log.d("SERGIO", "este es el evento de click")
             },
         elevation = CardDefaults.cardElevation(4.dp)
     ) {
@@ -67,7 +71,8 @@ fun DogCardPreview() {
     val perro = DogRepository.getAllDogs().first()
     TheDogWalkerTheme() {
         DogCard(
-            dog = perro
+            dog = perro,
+            onDogClick = { }
         )
     }
 }

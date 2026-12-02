@@ -6,7 +6,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
@@ -18,15 +21,19 @@ import net.iessochoa.sergiocontreras.thedogwalker.ui.screens.DogListScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DogWalkerApp() {
+fun DogWalkerApp(
+    viewModel: DogWalkerViewModel = viewModel()
+) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
     ) { innerPadding ->
 
+        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
         val backStack = rememberNavBackStack(DogListScreen)
 
-        val perros = DogRepository.getAllDogs()
-        val perro = perros.first()
+        val perros = uiState.dogs
+        val perro = perros.first {it.id == uiState.selectedDogId}
 
         NavDisplay(
             backStack = backStack,
@@ -38,7 +45,6 @@ fun DogWalkerApp() {
                         dogs = perros,
                         onDogClick = {
                             backStack.add(DogDetailScreen)
-                            Log.d("SERGIO", backStack.toString())
                         }
                     )
                 }
