@@ -6,9 +6,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
@@ -18,6 +21,7 @@ import net.iessochoa.sergiocontreras.thedogwalker.R
 import net.iessochoa.sergiocontreras.thedogwalker.data.DogRepository
 import net.iessochoa.sergiocontreras.thedogwalker.navigation.DogDetailScreen
 import net.iessochoa.sergiocontreras.thedogwalker.navigation.DogListScreen
+import net.iessochoa.sergiocontreras.thedogwalker.ui.components.BackButton
 import net.iessochoa.sergiocontreras.thedogwalker.ui.screens.DogDetailScreen
 import net.iessochoa.sergiocontreras.thedogwalker.ui.screens.DogListScreen
 
@@ -26,13 +30,25 @@ import net.iessochoa.sergiocontreras.thedogwalker.ui.screens.DogListScreen
 fun DogWalkerApp(
     viewModel: DogWalkerViewModel = viewModel()
 ) {
+
+    val backStack = rememberNavBackStack(DogListScreen)
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(titleFor(backStack.last()))) },
+                navigationIcon = {
+                    if (backStack.size > 1) { // Arriba nunca saca de la app
+                        BackButton(onClick = { backStack.removeLastOrNull() })
+                    }
+                }
+            )
+        }
     ) { innerPadding ->
 
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-        val backStack = rememberNavBackStack(DogListScreen)
 
         val perros = uiState.dogs
         val perro = perros.first {it.id == uiState.selectedDogId}
