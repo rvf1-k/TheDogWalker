@@ -31,8 +31,6 @@ fun DogWalkerApp(
     val backStack = rememberNavBackStack(DogListScreen)
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    val selectedDogId = uiState.selectedDogId ?: -1
-
     val perros = uiState.dogs
     val perro = perros.first {it.id == uiState.selectedDogId}
 
@@ -66,10 +64,10 @@ fun DogWalkerApp(
                 entry<DogListScreen> {
                     DogListScreen(
                         dogs = perros,
-                        onDogClick = {
-                            viewModel.onDogClick(it)
+                        onDogClick = { dogId ->
+                            viewModel.onDogClick(dogId)
                             backStack.add(DogDetailScreen(
-                                selectedDogId
+                                dogId
                             ))
                         }
                     )
