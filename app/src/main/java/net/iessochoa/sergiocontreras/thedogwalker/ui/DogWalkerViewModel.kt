@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import net.iessochoa.sergiocontreras.thedogwalker.data.DogRepository
 
 class DogWalkerViewModel: ViewModel() {
@@ -17,4 +18,12 @@ class DogWalkerViewModel: ViewModel() {
     ))
 
     val uiState: StateFlow<DogWalkerUiState> = _uiState.asStateFlow()
+
+    fun onDogClick(dogId: Int){
+        _uiState.update { currentstate->
+            currentstate.copy(
+                selectedDogId = dogId
+            )
+        }
+    }
 }
