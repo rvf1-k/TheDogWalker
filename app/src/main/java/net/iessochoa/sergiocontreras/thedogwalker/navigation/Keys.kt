@@ -7,4 +7,4 @@ import kotlinx.serialization.Serializable
 data object DogListScreen: NavKey
 
 @Serializable
-data object DogDetailScreen: NavKey
+data class DogDetailScreen(val id:Int): NavKey

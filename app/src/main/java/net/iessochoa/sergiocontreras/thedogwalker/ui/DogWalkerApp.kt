@@ -33,6 +33,8 @@ fun DogWalkerApp(
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val selectedDogId = uiState.selectedDogId ?: -1
+
     val perros = uiState.dogs
     val perro = perros.first { it.id == uiState.selectedDogId }
 
@@ -66,7 +68,9 @@ fun DogWalkerApp(
                         dogs = perros,
                         onDogClick = {
                             viewModel.onDogClick(it)
-                            backStack.add(DogDetailKey)
+                            backStack.add(DogDetailKey(
+                                selectedDogId
+                            ))
                         }
                     )
                 }
@@ -93,6 +97,6 @@ fun DogWalkerApp(
 @StringRes
 private fun titleFor(key: Any): Int = when (key) {
     DogListKey -> R.string.dog_list_screen_title
-    DogDetailKey -> R.string.dog_detail_screen_title
+    is DogDetailKey -> R.string.dog_detail_screen_title
     else -> R.string.app_name
 }
