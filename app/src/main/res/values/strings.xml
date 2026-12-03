@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">TheDogWalker</string>
+    <string name="dog_list_screen_title">Lista de perros</string>
+    <string name="dog_detail_screen_title">Detalle de %s</string>
 </resources>
