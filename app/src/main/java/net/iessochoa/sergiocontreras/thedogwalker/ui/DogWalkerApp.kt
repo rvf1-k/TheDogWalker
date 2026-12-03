@@ -76,7 +76,9 @@ fun DogWalkerApp(
                 entry<DogDetailScreen> {
                     DogDetailScreen(
                         dog = perro,
-                        onToggleStatus = { }
+                        onToggleStatus = {
+                            viewModel.onToggle(it)
+                        }
                     )
                 }
             }
