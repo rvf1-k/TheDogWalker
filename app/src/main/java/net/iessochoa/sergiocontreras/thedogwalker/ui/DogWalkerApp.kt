@@ -1,6 +1,5 @@
 package net.iessochoa.sergiocontreras.thedogwalker.ui
 
-import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -18,14 +17,12 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import net.iessochoa.sergiocontreras.thedogwalker.R
-import net.iessochoa.sergiocontreras.thedogwalker.data.DogRepository
 import net.iessochoa.sergiocontreras.thedogwalker.navigation.DogDetailScreen
 import net.iessochoa.sergiocontreras.thedogwalker.navigation.DogListScreen
 import net.iessochoa.sergiocontreras.thedogwalker.ui.components.BackButton
 import net.iessochoa.sergiocontreras.thedogwalker.ui.screens.DogDetailScreen
 import net.iessochoa.sergiocontreras.thedogwalker.ui.screens.DogListScreen
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DogWalkerApp(
     viewModel: DogWalkerViewModel = viewModel()
@@ -33,6 +30,8 @@ fun DogWalkerApp(
 
     val backStack = rememberNavBackStack(DogListScreen)
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val selectedDogId = uiState.selectedDogId ?: -1
 
     val perros = uiState.dogs
     val perro = perros.first {it.id == uiState.selectedDogId}
@@ -69,7 +68,9 @@ fun DogWalkerApp(
                         dogs = perros,
                         onDogClick = {
                             viewModel.onDogClick(it)
-                            backStack.add(DogDetailScreen)
+                            backStack.add(DogDetailScreen(
+                                selectedDogId
+                            ))
                         }
                     )
                 }
@@ -89,6 +90,6 @@ fun DogWalkerApp(
 @StringRes
 private fun titleFor(key: Any): Int = when (key) {
     DogListScreen -> R.string.dog_list_screen_title
-    DogDetailScreen -> R.string.dog_detail_screen_title
+    is DogDetailScreen -> R.string.dog_detail_screen_title
     else -> R.string.app_name
 }
