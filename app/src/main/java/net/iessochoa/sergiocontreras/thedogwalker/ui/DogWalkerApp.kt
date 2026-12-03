@@ -44,6 +44,7 @@ fun DogWalkerApp(
                     DogListScreen(
                         dogs = perros,
                         onDogClick = {
+                            viewModel.onDogClick(it)
                             backStack.add(DogDetailScreen)
                         }
                     )
