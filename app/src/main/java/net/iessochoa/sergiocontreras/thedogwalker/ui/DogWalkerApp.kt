@@ -32,12 +32,23 @@ fun DogWalkerApp(
 ) {
 
     val backStack = rememberNavBackStack(DogListScreen)
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val perros = uiState.dogs
+    val perro = perros.first {it.id == uiState.selectedDogId}
+
+
+    val completeTitle = if (titleFor(backStack.last()) == R.string.dog_detail_screen_title) {
+        stringResource(R.string.dog_detail_screen_title, perro.name)
+    } else {
+        stringResource(titleFor(backStack.last()))
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(titleFor(backStack.last()))) },
+                title = { Text(completeTitle) },
                 navigationIcon = {
                     if (backStack.size > 1) { // Arriba nunca saca de la app
                         BackButton(onClick = { backStack.removeLastOrNull() })
@@ -47,11 +58,6 @@ fun DogWalkerApp(
         }
     ) { innerPadding ->
 
-        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
-
-        val perros = uiState.dogs
-        val perro = perros.first {it.id == uiState.selectedDogId}
 
         NavDisplay(
             backStack = backStack,
